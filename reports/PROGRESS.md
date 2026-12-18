@@ -16,7 +16,7 @@ Initial observed HEAD: `c04a219db21c1c195e27e6de2f6105fd093c56cc`
 | 6 — Production build | NOT STARTED | — | Blocked by earlier gates and no project execution environment. |
 | 7 — Clean start | NOT STARTED — intentionally preserved | — | No operational files changed. Reset is prohibited until verified archive exists. |
 | 8 — Verification | NOT STARTED | — | No local project run and no workflow-dispatch capability. |
-| 9 — Final report | PARTIAL | This ledger and [capabilities.md](capabilities.md) | No strategy verdict can be established without the required evidence. |
+| 9 — Final report | PARTIAL — capability-bounded | [final_report.md](final_report.md); this ledger and [capabilities.md](capabilities.md) | No strategy verdict can be established without the required evidence. |
 
 ## Phase 0 reconnaissance observations
 
