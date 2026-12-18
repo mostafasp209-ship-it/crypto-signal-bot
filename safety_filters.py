@@ -1,12 +1,13 @@
-"""Safety filters from 2026-11-01 post-mortem. Import in bot.py."""
+"""Fail-closed market quality and risk filters for linear crypto markets."""
+from __future__ import annotations
+
+import math
 import os
 
 MIN_QUOTE_VOLUME_USDT = float(os.getenv("MIN_QUOTE_VOLUME_USDT", "5000000"))
 MAX_RISK_PCT = 0.025
 MIN_ENTRY_PRICE = 0.01
 MAX_ABS_SLIPPAGE_USD = 3.0
-# Suffixes only. Short tokens such as "RLS" used to match inside normal tickers and
-# silently delete most of the universe.
 LEVERAGED_SUFFIXES = ("3L", "3S", "5L", "5S", "BULL", "BEAR")
 EXACT_BLACKLIST = {
     "RMSI", "RCSCO", "RPANW", "RMU", "RAMD", "RAVGO", "RLITE", "RMRVL", "RLS",
@@ -14,18 +15,40 @@ EXACT_BLACKLIST = {
 
 
 def is_tradable_symbol(symbol, quote_volume=None, entry_price=None, verbose=True):
-    """Hard quality gates from the 2026-11-01 post-mortem."""
+    """Reject questionable symbols and incomplete market data.
+
+    Missing/non-finite volume is rejected rather than silently bypassing the
+    liquidity gate. This prevents a ticker/API failure from admitting an
+    unverified market into the scan universe.
+    """
     base = (symbol or "").split("/")[0].split(":")[0].upper()
-    if base in EXACT_BLACKLIST or base.endswith(LEVERAGED_SUFFIXES):
+
+    if not base or base in EXACT_BLACKLIST or base.endswith(LEVERAGED_SUFFIXES):
         if verbose:
-            print(f"[FILTER] {symbol}: blacklisted base '{base}'")
+            print(f"[FILTER] {symbol}: invalid or blacklisted base '{base}'")
         return False
-    if entry_price is not None and entry_price < MIN_ENTRY_PRICE:
+
+    if quote_volume is None:
         if verbose:
-            print(f"[FILTER] {symbol}: entry {entry_price} < MIN_ENTRY_PRICE={MIN_ENTRY_PRICE}")
+            print(f"[FILTER] {symbol}: quoteVolume missing; fail-closed liquidity filter")
         return False
-    if quote_volume is not None and quote_volume < MIN_QUOTE_VOLUME_USDT:
+    try:
+        volume = float(quote_volume)
+    except (TypeError, ValueError):
+        volume = math.nan
+    if not math.isfinite(volume) or volume < MIN_QUOTE_VOLUME_USDT:
         if verbose:
-            print(f"[FILTER] {symbol}: quoteVolume {quote_volume:.0f} < MIN_QUOTE_VOLUME_USDT={MIN_QUOTE_VOLUME_USDT:.0f}")
+            print(f"[FILTER] {symbol}: invalid/low quoteVolume {quote_volume!r}; minimum={MIN_QUOTE_VOLUME_USDT:.0f}")
         return False
+
+    if entry_price is not None:
+        try:
+            price = float(entry_price)
+        except (TypeError, ValueError):
+            price = math.nan
+        if not math.isfinite(price) or price < MIN_ENTRY_PRICE:
+            if verbose:
+                print(f"[FILTER] {symbol}: invalid/low entry price {entry_price!r}")
+            return False
+
     return True
