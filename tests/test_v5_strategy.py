@@ -73,6 +73,11 @@ class V5StrategyTests(unittest.TestCase):
         self.assertFalse(is_tradable_symbol("RLS/USDT:USDT", quote_volume=20_000_000, verbose=False))
         self.assertTrue(is_tradable_symbol("SOL/USDT:USDT", quote_volume=20_000_000, verbose=False))
 
+    def test_missing_or_invalid_quote_volume_fails_closed(self):
+        self.assertFalse(is_tradable_symbol("BTC/USDT:USDT", quote_volume=None, verbose=False))
+        self.assertFalse(is_tradable_symbol("BTC/USDT:USDT", quote_volume=float("nan"), verbose=False))
+        self.assertFalse(is_tradable_symbol("BTC/USDT:USDT", quote_volume="unknown", verbose=False))
+
     def test_single_target_closes_full_v5_position(self):
         signal = {
             "symbol": "BTC/USDT:USDT", "side": "BUY", "status": "ACTIVE",
