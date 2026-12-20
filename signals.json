@@ -729,11 +729,11 @@
       "symbol": "GOOGL/USDT:USDT",
       "exchange": "gate",
       "side": "BUY",
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "strength": "V5 EMA20/50 cross",
       "score": 0,
       "created_at": "2026-12-18T17:38:37.751327+00:00",
-      "updated_at": "2026-12-18T17:38:37.751327+00:00",
+      "updated_at": "2026-12-20T21:26:32.728593+00:00",
       "expiry_at": "2026-12-20T17:38:37.751342+00:00",
       "entry": 281.776344,
       "sl": 274.94574674465423,
@@ -799,10 +799,13 @@
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
-      "remaining_fraction": 1.0,
-      "realized_pnl": 0.0,
-      "fees_paid": 0.0,
-      "closed_reason": null
+      "remaining_fraction": 0.0,
+      "realized_pnl": 3.108527682508368,
+      "fees_paid": 0.20165509138694765,
+      "closed_reason": "48h expiry",
+      "last_exit_price": 286.44,
+      "last_exit_label": "expiry",
+      "expiry_hit": true
     },
     {
       "id": "SPY_USDT_USDT_BUY_1797630652",
@@ -885,23 +888,23 @@
       "closed_reason": null
     }
   ],
-  "last_run": "2026-12-20T17:10:12.705543+00:00",
+  "last_run": "2026-12-20T21:26:42.437552+00:00",
   "historical_stats": {
-    "closed": 8,
+    "closed": 9,
     "tp3": 0,
     "tp2_then_sl": 0,
     "tp1_then_sl": 0,
     "sl_direct": 2,
     "trailing_stop": 0,
     "breakeven_stop": 0,
-    "expired": 4,
+    "expired": 5,
     "no_risk": 0,
     "other": 2,
-    "net_pnl": 3.928366452934408,
-    "fees": 1.5994559460543019,
+    "net_pnl": 7.036894135442775,
+    "fees": 1.8011110374412496,
     "sl_methods": {
       "5-bar_swing_vs_1.32_ATR14": 4,
-      "2.0x_ATR14": 4
+      "2.0x_ATR14": 5
     }
   },
   "forward_test_started_at": "2026-11-21T00:10:37.939614+00:00",
