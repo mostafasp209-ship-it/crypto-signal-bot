@@ -563,11 +563,11 @@
       "symbol": "QQQ/USDT:USDT",
       "exchange": "bitget",
       "side": "BUY",
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "strength": "V5 EMA20/50 cross",
       "score": 0,
       "created_at": "2026-12-17T23:31:05.196020+00:00",
-      "updated_at": "2026-12-17T23:31:05.196020+00:00",
+      "updated_at": "2026-12-20T00:43:37.268863+00:00",
       "expiry_at": "2026-12-19T23:31:05.196039+00:00",
       "entry": 666.563286,
       "sl": 653.3367567610525,
@@ -633,10 +633,13 @@
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
-      "remaining_fraction": 1.0,
-      "realized_pnl": 0.0,
-      "fees_paid": 0.0,
-      "closed_reason": null
+      "remaining_fraction": 0.0,
+      "realized_pnl": 3.6436877374011405,
+      "fees_paid": 0.20192280527133624,
+      "closed_reason": "48h expiry",
+      "last_exit_price": 679.38,
+      "last_exit_label": "expiry",
+      "expiry_hit": true
     },
     {
       "id": "CL_USDT_USDT_BUY_1797592071",
@@ -879,23 +882,23 @@
       "closed_reason": null
     }
   ],
-  "last_run": "2026-12-19T21:59:39.990615+00:00",
+  "last_run": "2026-12-20T00:43:51.237767+00:00",
   "historical_stats": {
-    "closed": 6,
+    "closed": 7,
     "tp3": 0,
     "tp2_then_sl": 0,
     "tp1_then_sl": 0,
     "sl_direct": 2,
     "trailing_stop": 0,
     "breakeven_stop": 0,
-    "expired": 2,
+    "expired": 3,
     "no_risk": 0,
     "other": 2,
-    "net_pnl": -0.09372807835548147,
-    "fees": 1.1972437927119859,
+    "net_pnl": 3.5499596590456592,
+    "fees": 1.399166597983322,
     "sl_methods": {
       "5-bar_swing_vs_1.32_ATR14": 4,
-      "2.0x_ATR14": 2
+      "2.0x_ATR14": 3
     }
   },
   "forward_test_started_at": "2026-11-21T00:10:37.939614+00:00",
