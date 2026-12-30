@@ -1061,11 +1061,11 @@
       "symbol": "INTC/USDT:USDT",
       "exchange": "gate",
       "side": "BUY",
-      "status": "ACTIVE",
+      "status": "CLOSED",
       "strength": "V5 EMA20/50 cross",
       "score": 0,
       "created_at": "2026-12-29T08:05:59.528825+00:00",
-      "updated_at": "2026-12-29T08:05:59.528825+00:00",
+      "updated_at": "2026-12-30T19:23:33.646463+00:00",
       "expiry_at": "2026-12-31T08:05:59.528845+00:00",
       "entry": 58.66173,
       "sl": 57.20417646840925,
@@ -1131,10 +1131,14 @@
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
-      "remaining_fraction": 1.0,
-      "realized_pnl": 0.0,
-      "fees_paid": 0.0,
-      "closed_reason": null
+      "remaining_fraction": 0.0,
+      "realized_pnl": -7.396085539925268,
+      "fees_paid": 0.19640015730869173,
+      "closed_reason": "SL",
+      "last_exit_price": 56.55,
+      "last_exit_label": "sl",
+      "stop_slippage_usd": 2.230334728993687,
+      "sl_hit": true
     },
     {
       "id": "AMD_USDT_USDT_BUY_1798561715",
@@ -1217,23 +1221,23 @@
       "closed_reason": null
     }
   ],
-  "last_run": "2026-12-30T11:44:49.594582+00:00",
+  "last_run": "2026-12-30T19:23:45.374069+00:00",
   "historical_stats": {
-    "closed": 12,
+    "closed": 13,
     "tp3": 0,
     "tp2_then_sl": 0,
     "tp1_then_sl": 0,
-    "sl_direct": 3,
+    "sl_direct": 4,
     "trailing_stop": 0,
     "breakeven_stop": 0,
     "expired": 6,
     "no_risk": 0,
     "other": 3,
-    "net_pnl": 8.837758845790148,
-    "fees": 2.3996956138391985,
+    "net_pnl": 1.4416733058648799,
+    "fees": 2.59609577114789,
     "sl_methods": {
       "5-bar_swing_vs_1.32_ATR14": 4,
-      "2.0x_ATR14": 8
+      "2.0x_ATR14": 9
     }
   },
   "forward_test_started_at": "2026-11-21T00:10:37.939614+00:00",
